@@ -1,0 +1,52 @@
+<%# Parameters: cart = { items: [{ product, quantity, lineTotal }], total, count }, max (highest quantity). %>
+<%- include('partials/head', { title: 'Cart' }) %>
+<%- include('partials/navbar') %>
+    <main class="container page-body">
+        <h1>Your cart</h1>
+        <%- include('partials/flash') %>
+        <% if (cart.items.length === 0) { %>
+        <div class="panel empty-state">
+            <p>Your cart is empty.</p>
+            <a class="btn btn-accent" href="/home">Browse products</a>
+        </div>
+        <% } else { %>
+        <div class="panel cart-list">
+            <% cart.items.forEach(function (item) { %>
+            <div class="cart-row">
+                <a class="cart-thumb" href="/<%= item.product.key %>">
+                    <img src="<%= item.product.image %>" alt="">
+                </a>
+                <div class="cart-name">
+                    <a href="/<%= item.product.key %>"><%= item.product.name %></a>
+                    <div class="text-muted-light"><%= formatPrice(item.product.price) %> each</div>
+                </div>
+                <%# - and + are two submit buttons of one form: each sends the quantity it stands for %>
+                <form method="POST" action="/cart/update" class="cart-quantity">
+                    <input type="hidden" name="product" value="<%= item.product.key %>">
+                    <button type="submit" name="quantity" value="<%= item.quantity - 1 %>" class="btn btn-sm btn-outline-light"
+                        aria-label="One less <%= item.product.name %>">&minus;</button>
+                    <span class="quantity" aria-label="Quantity"><%= item.quantity %></span>
+                    <button type="submit" name="quantity" value="<%= item.quantity + 1 %>" class="btn btn-sm btn-outline-light"
+                        aria-label="One more <%= item.product.name %>"<%= item.quantity >= max ? ' disabled' : '' %>>+</button>
+                </form>
+                <div class="cart-line-total price"><%= formatPrice(item.lineTotal) %></div>
+                <form method="POST" action="/cart/remove" class="cart-remove">
+                    <input type="hidden" name="product" value="<%= item.product.key %>">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                </form>
+            </div>
+            <% }) %>
+            <div class="cart-total">
+                <span>Total (<%= cart.count %> item<%= cart.count === 1 ? '' : 's' %>)</span>
+                <span class="price price-large" id="cart-total"><%= formatPrice(cart.total) %></span>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between mt-3">
+            <a class="btn btn-outline-light" href="/home">Continue shopping</a>
+            <form method="POST" action="/cart/clear">
+                <button type="submit" class="btn btn-outline-danger">Empty cart</button>
+            </form>
+        </div>
+        <% } %>
+    </main>
+<%- include('partials/foot') %>

@@ -1,0 +1,35 @@
+<%- include('partials/head', { title: 'Registration', bodyClass: 'page-registration' }) %>
+    <main class="auth-card">
+        <h1>Registration</h1>
+        <p class="auth-lead">Create an account to use the shop.</p>
+        <%- include('partials/flash') %>
+        <%# The pattern and minlength attributes repeat the rules of validateRegistration() in app.js,
+            so the browser can point at a problem before the form is sent. The server checks again. %>
+        <form method="POST" action="/register">
+            <div class="form-group">
+                <label for="user">Username</label>
+                <input type="text" class="form-control<%= errors.username ? ' is-invalid' : '' %>" id="user"
+                    name="username" value="<%= username %>" autocomplete="username"
+                    required pattern="[A-Za-z0-9_.\-]{3,20}"
+                    title="3 to 20 letters, digits, dots, dashes or underscores" autofocus>
+                <% if (errors.username) { %><div class="invalid-feedback"><%= errors.username %></div><% } else { %>
+                <small class="form-text">3 to 20 letters, digits, dots, dashes or underscores.</small><% } %>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control<%= errors.password ? ' is-invalid' : '' %>" id="password"
+                    name="password" autocomplete="new-password" required minlength="6">
+                <% if (errors.password) { %><div class="invalid-feedback"><%= errors.password %></div><% } else { %>
+                <small class="form-text">At least 6 characters.</small><% } %>
+            </div>
+            <div class="form-group">
+                <label for="confirm">Repeat password</label>
+                <input type="password" class="form-control<%= errors.confirm ? ' is-invalid' : '' %>" id="confirm"
+                    name="confirm" autocomplete="new-password" required>
+                <% if (errors.confirm) { %><div class="invalid-feedback"><%= errors.confirm %></div><% } %>
+            </div>
+            <button type="submit" id="simple_click" class="btn btn-accent btn-block">Register</button>
+        </form>
+        <p class="auth-switch"><a href="/login">I already have an account</a></p>
+    </main>
+<%- include('partials/foot') %>

@@ -1,0 +1,35 @@
+<%# One template for all product pages. Parameters: product, category, inCart (quantity already in the cart). %>
+<%- include('partials/head', { title: product.name }) %>
+<%- include('partials/navbar') %>
+    <main class="container page-body">
+        <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/home">Home</a> <span>/</span>
+            <a href="/<%= product.category %>"><%= category.name %></a> <span>/</span> <%= product.name %>
+        </nav>
+        <%- include('partials/flash') %>
+        <div class="row">
+            <div class="col-12 col-md-5 col-lg-4 mb-4">
+                <div class="product-image product-image-large">
+                    <img id="image" src="<%= product.image %>" alt="<%= product.name %>">
+                </div>
+            </div>
+            <div class="col-12 col-md-7 col-lg-8">
+                <h1><%= product.name %></h1>
+                <div class="price price-large"><%= formatPrice(product.price) %></div>
+                <p class="product-description"><%= product.description %></p>
+                <form method="POST" action="/cart" class="mt-4">
+                    <input type="hidden" name="product" value="<%= product.key %>">
+                    <button id="cart" type="submit" class="btn btn-accent btn-lg">Add to Cart</button>
+                </form>
+                <% if (inCart) { %>
+                <p class="in-cart-note"><%= inCart %> in your cart. <a href="/cart">View cart</a></p>
+                <% } %>
+                <% if (product.video) { %>
+                <%# The 2021 pages embedded the video. Half of the videos are gone now, and an embed
+                    shows an error box in that case, so this is a plain link. %>
+                <p class="mt-4"><a href="<%= product.video %>" target="_blank" rel="noopener noreferrer">Watch a video about this product on YouTube</a></p>
+                <% } %>
+            </div>
+        </div>
+    </main>
+<%- include('partials/foot') %>

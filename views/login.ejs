@@ -1,0 +1,22 @@
+<%- include('partials/head', { title: 'Log in', bodyClass: 'page-login' }) %>
+    <main class="auth-card">
+        <h1>Welcome</h1>
+        <p class="auth-lead">Log in to see the shop.</p>
+        <%- include('partials/flash') %>
+        <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" class="form-control" id="username" name="username" value="<%= username %>"
+                    autocomplete="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password"
+                    autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-accent btn-block">Log in</button>
+        </form>
+        <p class="auth-switch"><a href="/registration">I don't have an account</a></p>
+    </main>
+<%- include('partials/foot') %>

@@ -1,0 +1,29 @@
+<%- include('partials/head', { title: 'Home' }) %>
+<%- include('partials/navbar') %>
+    <main class="container page-body">
+        <%- include('partials/flash') %>
+        <h1>Welcome, <%= user %></h1>
+
+        <h2 class="section-title">Categories</h2>
+        <div class="row">
+            <% Object.keys(categories).forEach(function (key) { var count = productsIn(key).length; %>
+            <div class="col-12 col-md-4 mb-3">
+                <div class="category-card">
+                    <img src="<%= categories[key].image %>" alt="" width="72" height="72">
+                    <div>
+                        <a class="category-name stretched-link" id="<%= key %>" href="/<%= key %>"><%= categories[key].name %></a>
+                        <div class="text-muted-light"><%= count %> product<%= count === 1 ? '' : 's' %></div>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+        </div>
+
+        <h2 class="section-title">All products</h2>
+        <div class="row">
+            <% products.forEach(function (product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+            <% }) %>
+        </div>
+    </main>
+<%- include('partials/foot') %>

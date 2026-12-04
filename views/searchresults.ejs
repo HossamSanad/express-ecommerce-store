@@ -1,0 +1,20 @@
+<%# Parameters: results (products), keyword. %>
+<%- include('partials/head', { title: 'Search results' }) %>
+<%- include('partials/navbar') %>
+    <main class="container page-body">
+        <h1><% if (keyword) { %>Search results for "<%= keyword %>"<% } else { %>All products<% } %></h1>
+        <% if (results.length === 0) { %>
+        <div class="panel empty-state">
+            <p>No products found.</p>
+            <a class="btn btn-accent" href="/home">Browse products</a>
+        </div>
+        <% } else { %>
+        <p class="text-muted-light"><%= results.length %> product<%= results.length === 1 ? '' : 's' %> found</p>
+        <div class="row mt-3">
+            <% results.forEach(function (product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+            <% }) %>
+        </div>
+        <% } %>
+    </main>
+<%- include('partials/foot') %>

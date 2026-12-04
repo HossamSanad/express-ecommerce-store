@@ -1,0 +1,4 @@
+<%# One-time message set with flash() in app.js. %>
+<% if (message) { %>
+<div class="alert alert-<%= message.type %>" role="status"><%= message.text %></div>
+<% } %>

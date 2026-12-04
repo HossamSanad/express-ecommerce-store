@@ -1,0 +1,16 @@
+<%# One template for /phones, /books and /sports. Parameters: category, products. %>
+<%- include('partials/head', { title: category.name }) %>
+<%- include('partials/navbar') %>
+    <main class="container page-body">
+        <%- include('partials/flash') %>
+        <nav class="crumbs" aria-label="breadcrumb">
+            <a href="/home">Home</a> <span>/</span> <%= category.name %>
+        </nav>
+        <h1><%= category.name %></h1>
+        <div class="row mt-4">
+            <% products.forEach(function (product) { %>
+            <%- include('partials/product-card', { product: product }) %>
+            <% }) %>
+        </div>
+    </main>
+<%- include('partials/foot') %>
