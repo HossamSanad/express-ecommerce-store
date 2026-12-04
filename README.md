@@ -19,6 +19,10 @@ Group project for the Computer Networks course at the German University in Cairo
 
 The prices are sample data. There is no checkout: nothing can be ordered.
 
+## Architecture
+
+![Architecture: browser, Express app with session and login guard, routes, catalogue, EJS views and partials, MongoDB for users and carts](docs/architecture.drawio.svg)
+
 ## Screenshots
 
 | Login | Registration with errors |
